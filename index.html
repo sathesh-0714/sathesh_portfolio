@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sathesh Kumar Itraju - Portfolio</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* -------------------- */
+    /* Reset and Base Styles */
+    /* -------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #fdf6e3; /* Soft Beige Background */
+      color: #1e293b; /* Dark Blue Text */
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+
+    /* -------------------- */
+    /* Color Palette */
+    /* -------------------- */
+    :root {
+      --blue: #2b6cb0;
+      --light-blue: #3b82f6;
+      --beige: #fdf6e3;
+      --white: #ffffff;
+      --gray: #475569;
+    }
+
+    /* -------------------- */
+    /* Header Styling */
+    /* -------------------- */
+    header {
+      background: var(--blue);
+      color: var(--white);
+      padding: 25px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      text-align: center;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    nav ul li {
+      margin: 0 15px;
+    }
+
+    nav ul li a {
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      color: var(--white);
+    }
+
+    nav ul li a:hover {
+      background: var(--light-blue);
+      color: var(--white);
+    }
+
+    /* -------------------- */
+    /* Section Base Styling */
+    /* -------------------- */
+    .section {
+      padding: 60px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.4rem;
+      color: var(--blue);
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--light-blue);
+      margin: 12px auto 0;
+      border-radius: 4px;
+    }
+
+    /* Alternating Section Backgrounds */
+    .section-blue {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    /* -------------------- */
+    /* Profile Picture */
+    /* -------------------- */
+    .profile-picture {
+      display: block;
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      margin: 0 auto 20px auto;
+      border-radius: 50%;
+      border: 4px solid var(--light-blue);
+      background: var(--white);
+    }
+
+    /* -------------------- */
+    /* About Section */
+    /* -------------------- */
+    #about p {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--gray);
+    }
+
+    /* -------------------- */
+    /* Card Layout */
+    /* -------------------- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 2px solid var(--blue);
+      padding: 20px;
+      text-align: left;
+      border-radius: 10px; /* Rounded corners */
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .card h3 {
+      color: var(--blue);
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 1rem;
+      color: var(--gray);
+    }
+
+    /* -------------------- */
+    /* Skills Section */
+    /* -------------------- */
+    .skills-list li {
+      background: var(--white);
+      border: 2px solid var(--blue);
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    /* -------------------- */
+    /* Certifications */
+    /* -------------------- */
+    .certifications-list li {
+      background: var(--white);
+      border: 2px solid var(--blue);
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      text-align: left;
+      border-radius: 10px;
+    }
+
+    /* -------------------- */
+    /* Contact Section */
+    /* -------------------- */
+    #contact p {
+      text-align: center;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    #contact a {
+      color: var(--blue);
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    #contact a:hover {
+      color: var(--light-blue);
+    }
+
+    /* -------------------- */
+    /* Footer */
+    /* -------------------- */
+    footer {
+      background: var(--blue);
+      color: var(--white);
+      text-align: center;
+      padding: 15px 0;
+      font-size: 0.95rem;
+      margin-top: 30px;
+    }
+
+    /* -------------------- */
+    /* Responsive */
+    /* -------------------- */
+    @media (max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+      }
+      nav ul li {
+        margin: 8px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header Section -->
+  <header>
+    <div class="container">
+      <h1>Sathesh Kumar Itraju</h1>
+      <p>B.Tech Computer Science and Engineering Student</p>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#certifications">Certifications</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <img src="profile.jpg" alt="Profile Picture" class="profile-picture">
+      <h2 class="section-title">About Me</h2>
+      <p>
+        I am a passionate and dedicated Computer Science and Engineering student at Vellore Institute of Technology,
+        interested in data analysis, web development, and AI technologies. I am committed to building impactful solutions
+        and continuously improving my skills through learning and hands-on projects.
+      </p>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="section section-blue">
+    <div class="container">
+      <h2 class="section-title">Education</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>B.Tech in Computer Science and Engineering</h3>
+          <p><strong>Vellore Institute of Technology, Andhra Pradesh</strong> | Jul 2022 – Aug 2026</p>
+          <p>CGPA: 8.14 / 10</p>
+        </div>
+        <div class="card">
+          <h3>Intermediate – MPC</h3>
+          <p><strong>Narayana Junior College, Srikakulam</strong> | 2020 – 2022</p>
+          <p>Percentage: 94.5%</p>
+        </div>
+        <div class="card">
+          <h3>SSC (10th Standard)</h3>
+          <p><strong>Sri Chaitanya School, Srikakulam</strong> | 2020</p>
+          <p>Percentage: 99%</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <ul class="skills-list">
+        <li><strong>Data Analysis:</strong> Excel (Advanced), SQL (Intermediate), R (Basic)</li>
+        <li><strong>Programming:</strong> Python (Intermediate), Java (Basic)</li>
+        <li><strong>Web Development:</strong> HTML5, CSS3, JavaScript, React.js (Basic)</li>
+        <li><strong>Soft Skills:</strong> Analytical Thinking, Communication, Problem Solving</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Certifications Section -->
+  <section id="certifications" class="section section-blue">
+    <div class="container">
+      <h2 class="section-title">Certifications</h2>
+      <ul class="certifications-list">
+        <li>MERN Full Stack Development Certification</li>
+        <li>Generative AI Professional Certification (Oracle)</li>
+        <li>AWS Certified Cloud Practitioner</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title">Projects</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Healthcare Analytics Dashboard</h3>
+          <p><strong>Tech Stack:</strong> SQL, Tableau, Excel</p>
+          <p>Developed an interactive Tableau dashboard tracking patient outcomes, reducing report generation time by 30%.</p>
+        </div>
+        <div class="card">
+          <h3>Lift Enhancement System</h3>
+          <p><strong>Tech Stack:</strong> Arduino, Python</p>
+          <p>Designed and implemented a system to optimize lift efficiency and reduce waiting time with real-time monitoring.</p>
+        </div>
+        <div class="card">
+          <h3>Attendance Automation with Facial Recognition</h3>
+          <p><strong>Tech Stack:</strong> Python, Raspberry Pi</p>
+          <p>Built a facial recognition system for attendance, achieving 92% accuracy in pilot tests.</p>
+        </div>
+        <div class="card">
+          <h3>Google Stock Price Forecasting</h3>
+          <p><strong>Tech Stack:</strong> LSTM, ARIMA</p>
+          <p>Created a predictive model to forecast Google stock prices using Machine Learning techniques.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section section-blue">
+    <div class="container">
+      <h2 class="section-title">Contact</h2>
+      <p>Email: <a href="mailto:satheshkumaritraju@gmail.com">satheshkumaritraju@gmail.com</a></p>
+      <p>Phone: <a href="tel:+917416537242">+91 74165 37242</a></p>
+      <p>LinkedIn: <a href="https://www.linkedin.com/in/satish-kumar-itraju-60756124a/" target="_blank">Sathesh Kumar Itraju</a></p>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Sathesh Kumar Itraju | Portfolio</p>
+    </div>
+  </footer>
+</body>
+</html>
